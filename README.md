@@ -44,3 +44,5 @@ The default local URL is printed by Wrangler. Run the D1 migration only once per
 The design follows the supplied home and product-page references: aubergine typography, warm ivory background, destination imagery, a guide grid, customer reviews, expanded product details, gallery, guide contents, FAQs, and related products. The three screenshot testimonials and accompanying aggregate were published after the owner confirmed they were genuine. Other unverified review counts, discounts and traveller totals remain omitted. Consultation and package sections currently lead visitors to the guide collection; the previously discussed contact form can be added later.
 
 Destination photos are from [Unsplash](https://unsplash.com/license). Brand assets and local fonts came from the existing Vacaycious source in this project.
+
+# Vacaycious
