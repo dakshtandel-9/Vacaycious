@@ -42,7 +42,7 @@ export function CheckoutClient({ products, directId }: { products: ProductView[]
     setBusy(true); setMessage("");
     try {
       const response = await fetch("/api/checkout/order", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ productIds: selected.map((item) => item.id), name, email }) });
-      const order = await response.json() as { error?: string; localOrderId?: string; razorpayOrderId?: string; keyId?: string; amountPaise?: number; currency?: string };
+      const order = await response.json().catch(() => ({})) as { error?: string; localOrderId?: string; razorpayOrderId?: string; keyId?: string; amountPaise?: number; currency?: string };
       if (!response.ok || !order.localOrderId || !order.razorpayOrderId || !order.keyId || !order.amountPaise) throw new Error(order.error || "Checkout could not start.");
       await loadRazorpay();
       if (!window.Razorpay) throw new Error("Razorpay could not load.");
@@ -53,7 +53,7 @@ export function CheckoutClient({ products, directId }: { products: ProductView[]
         handler: async (result) => {
           try {
             const verifiedResponse = await fetch("/api/checkout/verify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ localOrderId: order.localOrderId, ...result }) });
-            const verified = await verifiedResponse.json() as { error?: string; orderId?: string; access?: string; emailSent?: boolean };
+            const verified = await verifiedResponse.json().catch(() => ({})) as { error?: string; orderId?: string; access?: string; emailSent?: boolean };
             if (!verifiedResponse.ok || !verified.orderId || !verified.access) throw new Error(verified.error || "Payment verification is still processing. Your email will arrive after confirmation.");
             if (!direct) cart.clear();
             router.push(`/order/${encodeURIComponent(verified.orderId)}?access=${encodeURIComponent(verified.access)}`);

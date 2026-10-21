@@ -5,10 +5,8 @@ import { toView } from "../lib/product-view";
 import { ProductCard } from "../components/storefront/product-card";
 import { Reviews } from "../components/storefront/reviews";
 
-export const dynamic = "force-dynamic";
-
-export default async function Home() {
-  const products = (await listProducts()).map(toView);
+export default function Home() {
+  const products = listProducts().map(toView);
   return <main>
     <section className="home-hero wrap"><div className="home-hero-copy"><p className="eyebrow">For the way you want to travel</p><h1>Know more.<br /><span>Go well.</span></h1><p className="hero-lead">Insightful destination guides, personal advice, and thoughtfully planned journeys — with someone to turn to.</p><div className="hero-actions"><Link href="/guides" className="pill-button">Explore our guides <ArrowRight size={18} /></Link><Link href="#how-it-works" className="play-link"><span>▶</span> How it works</Link></div><div className="hero-benefits"><div><BookOpenText size={21} /><p><strong>Digital guides</strong><small>Know before you go</small></p></div><div><UsersRound size={21} /><p><strong>Personal advice</strong><small>For your kind of trip</small></p></div><div><Compass size={21} /><p><strong>Better planning</strong><small>Travel with confidence</small></p></div></div></div><figure className="home-hero-photo"><img src="/assets/open-way-editorial.webp" alt="Illustrative view through a stone arch toward a mountain lake" /><figcaption>A little more understanding.<br /><span>A lot more possibility.</span></figcaption></figure></section>
     <section className="proof-band" id="how-it-works"><div className="wrap proof-grid"><div><strong>{products.length}</strong><span>Digital guides</span></div><div><strong>₹299</strong><span>Per PDF guide</span></div><div><strong>PDF</strong><span>Keep and revisit</span></div><div><strong>Secure</strong><span>Razorpay checkout</span></div></div></section>
