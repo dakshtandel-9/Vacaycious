@@ -10,11 +10,16 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [ids, setIds] = useState<string[]>([]);
   const [ready, setReady] = useState(false);
   useEffect(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem(KEY) || "[]");
-      if (Array.isArray(saved)) setIds(saved.filter((value): value is string => typeof value === "string").slice(0, 12));
-    } catch { /* Ignore unavailable storage. */ }
-    setReady(true);
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      try {
+        const saved = JSON.parse(localStorage.getItem(KEY) || "[]");
+        if (Array.isArray(saved)) setIds(saved.filter((value): value is string => typeof value === "string").slice(0, 12));
+      } catch { /* Ignore unavailable storage. */ }
+      setReady(true);
+    });
+    return () => { cancelled = true; };
   }, []);
   useEffect(() => { if (ready) { try { localStorage.setItem(KEY, JSON.stringify(ids)); } catch { /* Ignore unavailable storage. */ } } }, [ids, ready]);
   const value = useMemo<Cart>(() => ({

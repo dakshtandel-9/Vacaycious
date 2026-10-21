@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { listProducts } from "../../lib/catalog";
 import { toView } from "../../lib/product-view";
 import { ProductGrid } from "../../components/storefront/product-grid";
@@ -9,5 +10,6 @@ export const metadata: Metadata = { title: "Digital travel guides" };
 export default async function GuidesPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const { q = "" } = await searchParams;
   const products = (await listProducts()).map(toView);
-  return <main className="wrap catalog-page"><p className="breadcrumb"><a href="/">Home</a> <span>›</span> Guides</p><div className="catalog-heading"><p className="eyebrow">The collection</p><h1>Digital travel guides.</h1><p>Make more of the journey, starting with a little more understanding. Every PDF is ₹299.</p></div><ProductGrid products={products} initialQuery={q} /><p className="sample-disclaimer">The current six guides are sample planning workbooks. Upload your finished PDFs in the admin area before opening the store to customers.</p></main>;
+  const samples = products.filter((product) => product.sample).length;
+  return <main className="wrap catalog-page"><p className="breadcrumb"><Link href="/">Home</Link> <span>›</span> Guides</p><div className="catalog-heading"><p className="eyebrow">The collection</p><h1>Digital travel guides.</h1><p>Make more of the journey, starting with a little more understanding. Every PDF is ₹299.</p></div><ProductGrid products={products} initialQuery={q} />{samples > 0 && <p className="sample-disclaimer">{samples} {samples === 1 ? "guide is a sample planning workbook" : "guides are sample planning workbooks"}. Finished destination guides are marked separately. Sample PDFs can be replaced in the admin area.</p>}</main>;
 }

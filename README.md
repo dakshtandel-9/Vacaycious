@@ -2,7 +2,7 @@
 
 A responsive PDF storefront based on the supplied Vacaycious page references. It includes a home page, searchable guide collection, product pages with previews, cart, Razorpay checkout, private PDF delivery, and a password-protected product admin.
 
-The six starter products are **sample planning workbooks**, clearly marked on the site. Each costs ₹299. Replace their PDFs in `/admin`, or upload new products with a cover image and PDF. The sample files are three-page templates, not researched destination guides.
+The Bali Travel Blueprint™ is a finished 10-page PDF, priced at ₹299. Five other starter products are **sample planning workbooks**, clearly marked on the site; each also costs ₹299. Replace their PDFs in `/admin`, or upload new products with a cover image and PDF. The sample files are three-page templates, not researched destination guides. The finished Bali PDF is stored in private R2 storage, never in the public source tree. Selected low-resolution preview pages are public.
 
 ## Hosted setup
 
@@ -41,6 +41,6 @@ The default local URL is printed by Wrangler. Run the D1 migration only once per
 
 ## Design and content notes
 
-The design follows the supplied home and product-page references: aubergine typography, warm ivory background, destination imagery, a guide grid, gallery, guide contents, and related products. Screenshot text such as unverified ratings, review counts, discounts and traveller totals was treated as visual reference, not factual marketing copy. Consultation and package sections currently lead visitors to the guide collection; the previously discussed contact form can be added later.
+The design follows the supplied home and product-page references: aubergine typography, warm ivory background, destination imagery, a guide grid, customer reviews, expanded product details, gallery, guide contents, FAQs, and related products. The three screenshot testimonials and accompanying aggregate were published after the owner confirmed they were genuine. Other unverified review counts, discounts and traveller totals remain omitted. Consultation and package sections currently lead visitors to the guide collection; the previously discussed contact form can be added later.
 
 Destination photos are from [Unsplash](https://unsplash.com/license). Brand assets and local fonts came from the existing Vacaycious source in this project.
