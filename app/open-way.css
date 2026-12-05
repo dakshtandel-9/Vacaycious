@@ -67,7 +67,7 @@
 .ow-statement{height:180svh;margin-top:-100svh;background:linear-gradient(180deg,#fdf9f3 0%,#faf0e8 52%,#f0e2ec 100%)}
 .ow-statement .ow-pin{display:flex;align-items:center}
 .ow-morning,.ow-drift{position:absolute;inset:0;pointer-events:none}
-.ow-morning img,.ow-drift img{position:absolute;height:auto;will-change:translate}
+.ow-morning img,.ow-drift img{position:absolute;height:auto;max-width:none;will-change:translate}
 .ow-morning img:first-child{left:50%;bottom:-14%;width:max(130vw,170svh);translate:calc(-50% + (var(--p,0) - .5) * -8vw) calc(var(--p,0) * -4svh);opacity:.92}
 .ow-morning img:nth-child(2),.ow-drift img:first-child{left:-14vw;top:6%;width:min(34vw,440px);opacity:.5;scale:-1 1;translate:calc(var(--p,0) * 10vw) 0}
 .ow-morning img:nth-child(3),.ow-drift img:last-child{right:-16vw;top:26%;width:min(30vw,400px);opacity:.42;translate:calc(var(--p,0) * -12vw) 0}
