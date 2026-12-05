@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { AuthProvider } from "../components/account/auth";
 import { CartProvider } from "../components/storefront/cart";
 import { StoreHeader } from "../components/storefront/header";
 import { StoreFooter } from "../components/storefront/footer";
+import { StoreChrome } from "../components/storefront/store-chrome";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -11,5 +13,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><CartProvider><StoreHeader />{children}<StoreFooter /></CartProvider></body></html>;
+  return <html lang="en"><body><AuthProvider><CartProvider><StoreChrome header={<StoreHeader />} footer={<StoreFooter />}>{children}</StoreChrome></CartProvider></AuthProvider></body></html>;
 }

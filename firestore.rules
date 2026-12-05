@@ -1,0 +1,41 @@
+rules_version = '2';
+
+// Paste into Firebase console → Firestore Database → Rules, then Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['name', 'email', 'phone', 'homeCity', 'travelStyle', 'travellingWith', 'createdAt', 'updatedAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 100
+        && request.resource.data.phone is string && request.resource.data.phone.size() <= 20
+        && request.resource.data.homeCity is string && request.resource.data.homeCity.size() <= 80;
+      allow delete: if false;
+    }
+
+    // Orders are keyed by the buyer's email, so buying needs no account. Only the server (Admin SDK)
+    // writes them. Anyone signed in with that same email, once it is verified, can read them. The
+    // verification check stops someone from registering another person's email to see their orders.
+    match /orders/{orderId} {
+      allow read: if request.auth != null
+        && request.auth.token.email_verified == true
+        && resource.data.email == request.auth.token.email.lower();
+      allow write: if false;
+    }
+
+    // CRM records (pipeline status, tags, follow-ups, private notes) are admin-only and only ever
+    // read or written by the server, so no browser can reach them.
+    match /customers/{key} {
+      allow read, write: if false;
+    }
+
+    // Public product content is served through the server catalog. Only authenticated admin
+    // server actions can change products, prices or shared page content.
+    match /catalogProducts/{id} { allow read, write: if false; }
+    match /siteContent/{id} { allow read, write: if false; }
+  }
+}

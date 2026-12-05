@@ -1,0 +1,353 @@
+/* Shared rhythm keeps the editorial sections comfortable at every breakpoint. */
+.premium-home {
+  --section-space: clamp(44px, 4.4vw, 64px);
+}
+.premium-home .featured-guides { padding-block: var(--section-space) 36px; }
+.premium-home .guide-inside { padding-block: 32px var(--section-space); }
+.premium-home .home-consultation { padding-block: 80px 64px; }
+.premium-home .travel-styles { padding-block: 72px 48px; }
+.premium-home .planning-steps { padding-block: 32px 72px; }
+.premium-home .home-values { padding-block: 52px; }
+.premium-home .destination-section { padding-block: 64px 32px; }
+.premium-home .home-faq { padding-block: 32px 56px; }
+.premium-home .home-resource { margin-bottom: 56px !important; }
+.premium-home .home-section-heading { margin-bottom: 28px; }
+.premium-home .section-description { line-height: 1.7; }
+.premium-home .home-hero { padding-block: 38px; }
+.premium-home .end-cta { padding-block: 44px; }
+
+/* A compact, editorial testimonial break between the guide and consultation. */
+.traveller-spotlight {
+  padding-block: 54px;
+  background: #eee8e7;
+  border-block: 1px solid #e9e1e1;
+}
+.spotlight-layout {
+  display: grid;
+  grid-template-columns: .92fr 1.08fr;
+  column-gap: 70px;
+  align-items: center;
+}
+.premium-home .spotlight-intro h2 { font-size: clamp(30px, 2.8vw, 40px); }
+.spotlight-intro > p:not(.eyebrow) {
+  max-width: 345px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #82737e;
+  margin-bottom: 20px;
+}
+.spotlight-intro .under-link { font-size: 12px; color: #65496a; }
+.spotlight-quote { margin: 0; }
+.spotlight-quote > svg { color: #aa8ba5; margin-bottom: 10px; }
+.spotlight-quote blockquote {
+  color: #503557;
+  font-family: Bricolage, Figtree, sans-serif;
+  font-size: clamp(21px, 2vw, 29px);
+  font-weight: 500;
+  letter-spacing: -.025em;
+  line-height: 1.4;
+  margin: 0 0 23px;
+}
+.spotlight-quote figcaption { display: flex; align-items: center; gap: 12px; }
+.spotlight-quote .review-avatar { background: #faf4ef; }
+.spotlight-quote figcaption strong,
+.spotlight-quote figcaption div > span { display: block; }
+.spotlight-quote figcaption strong { font-size: 12px; color: #563b5b; }
+.spotlight-quote figcaption div > span { font-size: 10px; color: #988793; margin-top: 3px; }
+.spotlight-stars { color: #b58332; font-size: 13px; letter-spacing: 2px; margin-left: auto; }
+.spotlight-notes {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+  border-top: 1px solid #dacdd6;
+  margin-top: 33px;
+  padding-top: 22px;
+}
+.spotlight-notes figure { display: flex; align-items: center; gap: 12px; margin: 0; }
+.spotlight-notes figure > svg { color: #b58332; flex-shrink: 0; }
+.spotlight-notes blockquote { margin: 0; color: #705a72; font-size: 12px; }
+.spotlight-notes figcaption { font-size: 10px; color: #716071; margin-left: auto; white-space: nowrap; }
+.spotlight-notes figcaption > span { color: #a18c9c; }
+
+/* A continuous left-moving travel edit. Text reviews remain separately attributed. */
+.travel-video-stories {
+  padding-block: 22px 48px;
+  overflow: clip;
+}
+.video-stories-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; margin-bottom: 34px; }
+.premium-home .video-stories-heading h2 { font-size: clamp(36px, 3.8vw, 54px); margin-bottom: 16px; }
+.video-stories-heading h2 > span { color: #94758f; }
+.video-stories-aside { display: flex; align-items: center; gap: 22px; padding-bottom: 3px; }
+.video-stories-aside > span { font-size: 11px; color: #9c8e97; }
+.story-pause {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #dcd0d9;
+  border-radius: 30px;
+  background: transparent;
+  color: #614668;
+  min-width: 89px;
+  min-height: 38px;
+  font-size: 11px;
+  padding: 9px 14px;
+}
+.story-pause:hover { background: #ece5e9; }
+.story-pause:disabled { cursor: default; opacity: .65; }
+.story-window {
+  --story-gap: 24px;
+  --story-width: clamp(280px, 27vw, 370px);
+  overflow: hidden;
+  padding-block: 5px 12px;
+  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+}
+.story-rail {
+  display: flex;
+  gap: var(--story-gap);
+  width: max-content;
+  animation: travel-stories-left 44s linear infinite;
+  will-change: transform;
+}
+.story-group { display: flex; gap: var(--story-gap); }
+.travel-story-card {
+  position: relative;
+  isolation: isolate;
+  width: var(--story-width);
+  height: 435px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #c5b8ac;
+  box-shadow: 0 7px 18px #39263f0c;
+}
+.travel-story-card > video { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: cover; }
+.story-conversation > video { object-position: 48% center; }
+.story-moments > video { object-position: 46% center; }
+.story-shade { position: absolute; inset: 0; background: linear-gradient(#1c142e23, transparent 40%, #24132cbe); pointer-events: none; }
+.story-number { position: absolute; inset: 22px 22px auto; display: flex; align-items: center; justify-content: space-between; color: #fff9ed; font-family: Bricolage, sans-serif; font-size: 21px; font-weight: 400; }
+.story-number > span { font-family: Figtree, sans-serif; font-size: 8px; letter-spacing: .17em; }
+.story-play {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 62px;
+  height: 62px;
+  border: 1px solid #ffffffa3;
+  border-radius: 50%;
+  background: #fffdf02d;
+  backdrop-filter: blur(10px);
+  color: white;
+  display: grid;
+  place-items: center;
+  padding-left: 5px;
+  transition: background .2s, box-shadow .2s;
+}
+.story-play:hover { background: #fffdf057; box-shadow: 0 0 0 8px #ffffff19; }
+.story-caption { position: absolute; left: 25px; right: 25px; bottom: 25px; pointer-events: none; }
+.story-caption > span:first-child { font-size: 9px; letter-spacing: .13em; text-transform: uppercase; color: #f0d9df; }
+.premium-home .story-caption h3 { color: #fffaf3; font-size: 29px; font-weight: 500; letter-spacing: -.04em; margin: 10px 0 16px; max-width: 250px; line-height: 1.08; }
+.story-watch { display: inline-flex; gap: 10px; align-items: center; color: #f3e8e8; font-size: 10px; }
+.story-window:hover .story-rail,
+.story-window:focus-within .story-rail,
+.story-window.is-paused .story-rail { animation-play-state: paused; }
+.video-stories-bottom { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 19px; color: #9a8896; font-size: 10px; }
+.story-moving-indicator { display: flex; align-items: center; gap: 7px; }
+.story-moving-indicator > span { width: 5px; height: 5px; background: #ac8c9e; border-radius: 50%; }
+.story-window.reduced-motion { overflow-x: auto; mask-image: none; padding-inline: 7.25%; }
+.story-window.reduced-motion .story-rail { animation: none; }
+.story-window.reduced-motion .story-group-copy { display: none; }
+@keyframes travel-stories-left { from { transform: translateX(0); } to { transform: translateX(calc(-50% - var(--story-gap) / 2)); } }
+.story-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(94vw, 720px);
+  max-width: none;
+  max-height: 94dvh;
+  padding: 0;
+  border: 1px solid #ffffff2e;
+  border-radius: 15px;
+  background: #28192e;
+  color: white;
+  overflow: auto;
+  box-shadow: 0 30px 90px #1b0f2a50;
+}
+.story-dialog::backdrop { background: #201327d9; backdrop-filter: blur(7px); }
+.story-dialog-inner { position: relative; }
+.story-dialog video { width: 100%; max-height: 71dvh; display: block; background: #1b121f; object-fit: contain; }
+.story-dialog-inner > div { padding: 24px 30px; }
+.premium-home .story-dialog .eyebrow { color: #c4a8c2; font-size: 9px; }
+.premium-home .story-dialog h3 { color: white; font-size: 27px; margin: 0; font-weight: 500; }
+.story-dialog-close { position: absolute; top: 13px; right: 13px; z-index: 2; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; border: 1px solid #ffffff50; color: white; background: #251a329c; backdrop-filter: blur(10px); }
+body:has(.story-dialog[open]) { overflow: hidden; }
+
+/* One main review area with a substantial quote and a wall of shorter notes. */
+.premium-home .customer-reviews { padding-block: 64px; }
+.customer-reviews-heading { display: flex; align-items: center; justify-content: space-between; gap: 30px; margin-bottom: 32px; }
+.premium-home .customer-reviews-heading h2 { font-size: clamp(35px, 3.5vw, 49px); margin-bottom: 14px; }
+.customer-rating { display: flex; flex-direction: column; justify-content: center; padding-left: 30px; border-left: 1px solid #ded3dd; min-width: 180px; }
+.customer-rating-stars { color: #c28e36; font-size: 17px; letter-spacing: 3px; }
+.customer-rating > p { margin: 5px 0 0; }
+.customer-rating strong { display: block; font-family: Bricolage, sans-serif; font-size: 41px; color: #513555; font-weight: 500; letter-spacing: -.04em; line-height: 1.15; }
+.customer-rating strong > span { color: #a58e9f; font-size: 21px; margin-left: 2px; }
+.customer-rating p > span { color: #9e8a9a; font-size: 10px; margin-top: 4px; display: block; }
+.customer-review-layout { display: grid; grid-template-columns: 1.03fr 1fr; gap: 28px; align-items: stretch; }
+.featured-review { background: #442b4c; border-radius: 12px; padding: 32px 38px; color: #f9f1eb; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
+.featured-review-top { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.review-category { font-size: 9px; letter-spacing: .15em; text-transform: uppercase; color: #d7bbd0; }
+.featured-review-top > svg { color: #a584a3; }
+.featured-review-content { margin-block: 30px; }
+.featured-review blockquote { font-family: Bricolage, Figtree, sans-serif; font-size: clamp(23px, 2.4vw, 34px); font-weight: 400; line-height: 1.3; letter-spacing: -.035em; margin: 0 0 30px; }
+.featured-review-author { display: flex; align-items: center; gap: 13px; }
+.featured-review-author .review-avatar { width: 43px; height: 43px; font-size: 10px; background: #e2cfd6; color: #593b5b; }
+.featured-review-author > p { margin: 0; }
+.featured-review-author strong,.featured-review-author p > span { display: block; }
+.featured-review-author strong { font-size: 12px; color: #f9f0e9; font-weight: 600; }
+.featured-review-author p > span { font-size: 10px; color: #bda6bc; margin-top: 4px; }
+.featured-review-controls { display: flex; align-items: center; justify-content: space-between; gap: 20px; border-top: 1px solid #ffffff20; padding-top: 22px; }
+.review-pagination { display: flex; gap: 2px; }
+.review-pagination button { width: 25px; height: 25px; border: 0; background: transparent; display: grid; place-items: center; padding: 0; }
+.review-pagination button > span { height: 5px; width: 5px; background: #94708f; border-radius: 8px; transition: width .2s, background .2s; }
+.review-pagination button[aria-pressed=true] > span { background: #edd8da; width: 19px; }
+.featured-review .review-controls { gap: 9px; }
+.featured-review .review-controls button { width: 35px; height: 35px; border-color: #ffffff50; color: #f8eaf0; }
+.featured-review .review-controls button:hover { background: #ffffff13; }
+.customer-review-wall { display: grid; gap: 12px; }
+.customer-note { background: #fffdf8; border: 1px solid #eae2e3; border-radius: 9px; padding: 21px 25px; box-shadow: 0 4px 12px #3c244205; }
+.customer-note-top { display: flex; align-items: center; gap: 11px; }
+.customer-note-top .review-avatar { width: 34px; height: 34px; font-size: 9px; }
+.premium-home .customer-note h3 { font-family: Figtree, sans-serif; color: #5b405f; font-size: 12px; letter-spacing: 0; margin: 0 0 3px; line-height: 1.2; }
+.customer-note-top > div > span { font-size: 9px; color: #a08e9d; }
+.customer-note-star { margin-left: auto; font-size: 10px; color: #ad7931; display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+.customer-note blockquote { color: #81717f; font-size: 12px; line-height: 1.7; margin: 13px 0 11px; }
+.customer-note > p { font-size: 9px; color: #af9da8; margin: 0; }
+.reviews-invitation { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-top: 25px; padding-top: 22px; border-top: 1px solid #e9dfe4; }
+.reviews-invitation p { font-size: 12px; color: #9e8798; margin: 0; }
+.reviews-invitation .under-link { font-size: 12px; color: #6b4d6e; }
+
+@media (max-width: 1100px) {
+  .spotlight-layout { column-gap: 35px; }
+  .spotlight-notes { gap: 25px; }
+  .spotlight-notes figure { flex-wrap: wrap; gap: 8px; }
+  .spotlight-notes figcaption { margin-left: 23px; flex-basis: 100%; }
+  .story-window { --story-width: 310px; --story-gap: 20px; }
+  .travel-story-card { height: 405px; }
+  .customer-review-layout { gap: 20px; }
+  .featured-review { padding: 28px; }
+  .customer-note { padding: 20px; }
+}
+@media (max-width: 850px) {
+  .premium-home .home-consultation { padding-block: 64px 52px; }
+  .premium-home .travel-styles { padding-block: 56px 36px; }
+  .premium-home .planning-steps { padding-block: 30px 56px; }
+  .premium-home .home-values { padding-block: 42px; }
+  .premium-home .destination-section { padding-block: 48px 20px; }
+  .spotlight-layout { gap: 24px 30px; }
+  .spotlight-stars { display: none; }
+  .spotlight-quote figcaption div > span { max-width: 160px; line-height: 1.5; }
+  .spotlight-notes { margin-top: 0; }
+  .video-stories-aside > span { display: none; }
+  .video-stories-heading { gap: 20px; }
+  .story-window { --story-width: 285px; --story-gap: 18px; }
+  .travel-story-card { height: 380px; }
+  .customer-review-layout { grid-template-columns: 1fr; }
+  .featured-review { padding: 32px; }
+  .featured-review blockquote { max-width: 540px; font-size: 30px; }
+  .featured-review-content { min-height: 175px; }
+  .customer-review-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .customer-note { padding: 18px 15px; }
+  .customer-note-top { flex-wrap: wrap; gap: 10px; }
+  .customer-note-top > div { flex: 1 0 calc(100% - 48px); }
+  .customer-note-star { display: none; }
+  .customer-note blockquote { font-size: 11px; }
+}
+@media (max-width: 600px) {
+  .premium-home .home-hero { padding-block: 34px 28px; }
+  .premium-home .featured-guides { padding-block: 44px 24px; }
+  .premium-home .guide-inside { padding-block: 25px 42px; gap: 23px; }
+  .premium-home .home-consultation { padding-block: 46px 38px; gap: 29px; }
+  .premium-home .travel-styles { padding-block: 46px 28px; }
+  .premium-home .planning-steps { padding-block: 25px 48px; }
+  .premium-home .home-values { padding-block: 37px; }
+  .premium-home .destination-section { padding-block: 42px 20px; }
+  .premium-home .home-faq { padding-block: 28px 38px; }
+  .premium-home .home-resource { margin-bottom: 38px !important; }
+  .premium-home .end-cta { padding-block: 35px; }
+  .premium-home .home-section-heading { margin-bottom: 23px; }
+  .traveller-spotlight { padding-block: 36px; }
+  .spotlight-layout { grid-template-columns: 1fr; gap: 29px; }
+  .premium-home .spotlight-intro h2 { font-size: 32px; }
+  .spotlight-intro > p:not(.eyebrow) { font-size: 13px; max-width: 325px; margin-bottom: 17px; }
+  .spotlight-quote { border-top: 1px solid #dacdd6; padding-top: 25px; }
+  .spotlight-quote > svg { width: 25px; height: 25px; margin-bottom: 8px; }
+  .spotlight-quote blockquote { font-size: 24px; line-height: 1.4; margin-bottom: 22px; }
+  .spotlight-quote figcaption div > span { max-width: none; font-size: 9px; }
+  .spotlight-notes { gap: 22px; padding-top: 23px; }
+  .spotlight-notes figure { align-content: start; align-items: start; }
+  .spotlight-notes blockquote { flex: 1; font-size: 11px; line-height: 1.6; }
+  .spotlight-notes figcaption { font-size: 9px; line-height: 1.6; white-space: normal; }
+  .spotlight-notes figcaption > span { display: block; }
+  .travel-video-stories { padding-block: 12px 28px; }
+  .video-stories-heading { margin-bottom: 26px; gap: 12px; }
+  .premium-home .video-stories-heading h2 { font-size: 39px; margin-bottom: 16px; }
+  .video-stories-heading .section-description { font-size: 13px; max-width: 270px; }
+  .video-stories-aside { padding-bottom: 3px; }
+  .story-pause { width: 36px; min-width: 36px; height: 36px; min-height: 36px; padding: 10px; font-size: 0; gap: 0; }
+  .story-pause svg { width: 13px; height: 13px; flex-shrink: 0; }
+  .story-window { --story-width: 263px; --story-gap: 15px; mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent); }
+  .travel-story-card { height: 365px; border-radius: 10px; }
+  .story-number { inset: 19px 19px auto; font-size: 19px; }
+  .story-number > span { font-size: 7px; }
+  .story-caption { left: 20px; right: 20px; bottom: 22px; }
+  .premium-home .story-caption h3 { font-size: 27px; }
+  .story-play { width: 53px; height: 53px; }
+  .video-stories-bottom { margin-top: 14px; font-size: 9px; line-height: 1.6; }
+  .video-stories-bottom > span:first-child { max-width: 205px; }
+  .story-moving-indicator { display: none; }
+  .story-dialog { border-radius: 12px; }
+  .story-dialog video { max-height: 69dvh; }
+  .story-dialog-inner > div { padding: 21px; }
+  .premium-home .story-dialog h3 { font-size: 25px; }
+  .premium-home .customer-reviews { padding-block: 42px; }
+  .customer-reviews-heading { gap: 15px; margin-bottom: 25px; align-items: end; }
+  .premium-home .customer-reviews-heading h2 { font-size: 34px; }
+  .customer-reviews-heading .section-description { font-size: 12px; max-width: 210px; }
+  .customer-rating { min-width: 78px; padding-left: 14px; margin-bottom: 4px; }
+  .customer-rating-stars { font-size: 11px; letter-spacing: 1px; }
+  .customer-rating strong { font-size: 29px; }
+  .customer-rating strong > span { font-size: 15px; }
+  .customer-rating p > span { font-size: 8px; line-height: 1.5; max-width: 70px; }
+  .customer-review-layout { gap: 18px; }
+  .featured-review { padding: 25px; border-radius: 10px; }
+  .review-category { font-size: 8px; }
+  .featured-review-top > svg { width: 28px; }
+  .featured-review-content { margin-block: 25px; min-height: 220px; }
+  .featured-review blockquote { font-size: 29px; line-height: 1.32; margin-bottom: 25px; }
+  .customer-review-wall { grid-template-columns: 1fr; gap: 12px; }
+  .customer-note { padding: 20px; }
+  .customer-note-top { flex-wrap: nowrap; }
+  .customer-note-top > div { flex: 1; }
+  .customer-note-star { display: flex; }
+  .customer-note blockquote { font-size: 12px; }
+  .reviews-invitation { display: block; margin-top: 23px; padding-top: 20px; }
+  .reviews-invitation p { font-size: 11px; margin-bottom: 11px; }
+  .reviews-invitation .under-link { font-size: 12px; }
+}
+@media (max-width: 360px) {
+  .premium-home .spotlight-intro h2 { font-size: 29px; }
+  .premium-home .video-stories-heading h2 { font-size: 35px; }
+  .premium-home .customer-reviews-heading h2 { font-size: 29px; }
+  .customer-rating { padding-left: 10px; min-width: 69px; }
+  .featured-review { padding: 23px; }
+  .featured-review blockquote { font-size: 26px; }
+  .customer-note { padding: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-rail { animation: none !important; }
+  .story-window { overflow-x: auto; mask-image: none; padding-inline: 20px; }
+  .story-group-copy { display: none; }
+}
+/* Keyboard users get a stationary, naturally scrollable set of the original cards. */
+.story-window:has(.story-play:focus-visible) .story-rail { animation: none; transform: none; }
+.story-window:has(.story-play:focus-visible) .story-group-copy { display: none; }

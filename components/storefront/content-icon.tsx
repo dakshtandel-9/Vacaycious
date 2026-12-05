@@ -1,0 +1,4 @@
+import { BedDouble, BookOpenText, CalendarDays, Camera, Car, CircleCheck, Clock, Coffee, Compass, Download, FileText, Globe, Heart, IndianRupee, Luggage, Map, MapPin, Mountain, Palmtree, Phone, Plane, ShieldCheck, Ship, Sparkles, Star, Sun, Ticket, Train, Users, Utensils, Wallet, Wifi, type LucideProps } from "lucide-react";
+import type { iconNames } from "../../lib/guide-content";
+export const contentIcons = { Compass, BookOpenText, MapPin, IndianRupee, BedDouble, Map, CalendarDays, ShieldCheck, Plane, Sparkles, FileText, Download, CircleCheck, Palmtree, Heart, Star, Camera, Coffee, Utensils, Car, Train, Ship, Mountain, Sun, Globe, Wallet, Users, Clock, Luggage, Ticket, Phone, Wifi };
+export function ContentIcon({ name, ...props }: LucideProps & { name: typeof iconNames[number] }) { const Icon = contentIcons[name] || Compass; return <Icon {...props} />; }

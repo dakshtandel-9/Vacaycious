@@ -1,25 +1,27 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getProductBySlug, listProducts } from "../../../lib/catalog";
+import { getProductBySlug, listProducts, loadSharedGuideContent } from "../../../lib/catalog-store";
 import { toView } from "../../../lib/product-view";
 import { ProductDetail } from "../../../components/storefront/product-detail";
 
-export const dynamicParams = false;
+// Prices can change when a launch offer ends, so the prebuilt page is refreshed every 5 minutes.
+export const revalidate = 300;
 
-export function generateStaticParams() {
-  return listProducts().map((product) => ({ slug: product.slug }));
+export const dynamicParams = true;
+
+export async function generateStaticParams() {
+  return (await listProducts()).map((product) => ({ slug: product.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = await getProductBySlug(slug);
   return { title: product?.title || "Guide", description: product?.description };
 }
 
 export default async function GuideDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = await getProductBySlug(slug);
   if (!product) notFound();
-  const related = listProducts().filter((item) => item.id !== product.id).slice(0, 4).map(toView);
-  return <ProductDetail product={toView(product)} related={related} />;
+  return <ProductDetail product={toView(product)} shared={await loadSharedGuideContent()} />;
 }

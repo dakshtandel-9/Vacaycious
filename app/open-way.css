@@ -1,0 +1,314 @@
+/* Homepage below the hero: "A day above the clouds". Scoped to .ow; the hero lives in app/sky-hero.css.
+   Every block after the hero is a card ([data-card]) that slides over the one before it, and each card is a time of day:
+   morning, midday, afternoon, golden hour, sunset, dusk, night, and the next sunrise.
+   Scroll scenes receive --p (0 to 1) and cards receive --cover from components/storefront/open-way-motion.tsx. */
+@font-face{font-family:Caveat;src:url('/assets/caveat.ttf') format('truetype');font-display:swap}
+
+.ow{--ink:#3f1d3c;--plum:#46223f;--text:#514951;--muted:#6c6170;--line:#e6dcd2;--ivory:#fffaf2;--g:48px;--ow-head:0px;--r:40px;
+  --glass:linear-gradient(135deg,#ffffffc2,#ffffff70);--glass-edge:#ffffffd9;--blur:blur(14px) saturate(1.4);
+  --glass-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 #ffffff4d,0 28px 60px -30px #3f1d3c66;
+  --dark:linear-gradient(135deg,#ffffff26,#ffffff0a);--dark-edge:#ffffff33;--dark-shadow:inset 0 1px 0 #ffffff47,0 30px 70px -30px #000000cc;
+  background:#120c17;color:var(--text);font-family:Figtree,Arial,sans-serif;font-size:16px;line-height:1.6;overflow-x:clip}
+.ow-wrap{position:relative;z-index:1;width:min(calc(100% - 2 * var(--g)),1280px);margin-inline:auto}
+.ow h1,.ow h2,.ow h3{text-wrap:balance;margin:0;color:var(--ink);font-family:Bricolage,Figtree,sans-serif;font-weight:650;letter-spacing:-.04em;line-height:1.05}
+.ow p{margin:0}
+.ow img{user-select:none}
+.ow-head{margin-bottom:40px}
+.ow-head h2{font-size:clamp(36px,4.2vw,64px)}
+.ow-head p:not(.ow-chip){margin-top:14px!important;max-width:520px;font-size:17px}
+.ow-head-split{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:0}
+.ow-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.ow :focus-visible{outline:3px solid #ac78a0;outline-offset:3px}
+
+/* Glass. Light glass for daytime cards, dark glass for dusk and night. */
+.ow-glass,.ow-chip,.ow-btn-glass{background:var(--glass);border:1px solid var(--glass-edge);box-shadow:var(--glass-shadow)}
+/* Real blur only behind the big panels that hold still; small or moving glass uses a richer tint instead. */
+/* No live blur anywhere below the hero: each panel uses a tint dense enough to read as frosted glass. */
+.ow .ow-coach-copy{background:linear-gradient(135deg,#fffaf2eb,#fff4e4c7)}
+.ow .ow-journey-panel{background:linear-gradient(135deg,#2a1626b3,#1d0f1c8c)}
+.ow .ow-finale-panel{background:linear-gradient(135deg,#fffaf4eb,#fffaf4c2)}
+.ow .ow-desk{background:linear-gradient(135deg,#fffaf2e6,#fff4e4b8)}
+.ow .ow-about-copy{background:linear-gradient(135deg,#2a2f5ccc,#1a1d40b3)}
+.ow :is(.ow-stop,.ow-inside li,.ow-inside-art,.ow-card-all){background:linear-gradient(135deg,#ffffffe0,#ffffffa8)}
+.ow .ow-glass-dark,.ow .ow-chip-dark{background:var(--dark);border-color:var(--dark-edge);box-shadow:var(--dark-shadow)}
+.ow .ow-chip{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;padding:5px 15px 5px 5px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.14em;line-height:1.5;text-transform:uppercase;color:var(--ink)}
+.ow-chip time{padding:3px 9px;border-radius:999px;background:var(--ink);color:var(--ivory);font-size:11px;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.ow .ow-chip-dark{color:#f3e8f1}
+.ow-chip-dark time{background:#fff3e2;color:#2a1f3a}
+
+/* Buttons. */
+.ow-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 26px;border:1px solid transparent;border-radius:999px;font-size:15px;font-weight:650;line-height:1.3;white-space:nowrap;text-decoration:none;color:var(--ink);transition:transform .25s,box-shadow .25s,background .25s}
+.ow-btn:hover{transform:translateY(-2px)}
+.ow-btn-primary{background:var(--plum);color:var(--ivory);box-shadow:0 14px 30px -14px #3f1d3ccc}
+.ow-btn-primary:hover{background:#5b2c55}
+.ow-btn-glass:hover{background:linear-gradient(135deg,#ffffffe6,#ffffffa6)}
+.ow-btn-light{background:var(--ivory);color:var(--ink)}
+.ow-btn-light:hover{background:#fff}
+
+/* Cards. Each one sticks when its bottom reaches the bottom of the screen (the script sets `top`),
+   then sinks back and dims as the next card slides over it. */
+.ow .ow-sheet{position:sticky;top:min(0px,calc(100svh - var(--h,100svh)));z-index:1;overflow:clip;border-radius:var(--r) var(--r) 0 0;box-shadow:0 -24px 48px -24px #0d0814b3}
+.ow-sheet[data-buried]{visibility:hidden}
+.ow-shade{position:absolute;inset:0;z-index:40;display:none;background:#0d0814;opacity:0;pointer-events:none}
+.ow-shade.is-on{display:block;will-change:opacity}
+.ow-plate{position:absolute;inset:0;z-index:0;pointer-events:none}
+.ow-plate img{object-fit:cover}
+.ow-plate-top{bottom:auto;height:min(120svh,1100px);-webkit-mask:linear-gradient(#000 55%,#0000);mask:linear-gradient(#000 55%,#0000)}
+
+/* Pinned stage shared by every scroll scene. The floating header overlays it. */
+[data-scene]:not(.ow-sheet){position:relative}
+.ow-pin{position:sticky;top:var(--ow-head);height:calc(100svh - var(--ow-head));overflow:hidden}
+
+/* Reveal on entry. Hidden only once the script is running, so content never depends on it. */
+.ow.is-ready [data-reveal]{transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.ow.is-ready [data-reveal]:not(.is-in){opacity:0;transform:translateY(36px)}
+
+/* 1. Morning: the first card slides up over the pinned hero, then each word lights up in turn. */
+.ow-statement{height:180svh;margin-top:-100svh;background:linear-gradient(180deg,#fdf9f3 0%,#faf0e8 52%,#f0e2ec 100%)}
+.ow-statement .ow-pin{display:flex;align-items:center}
+.ow-morning,.ow-drift{position:absolute;inset:0;pointer-events:none}
+.ow-morning img,.ow-drift img{position:absolute;height:auto;will-change:translate}
+.ow-morning img:first-child{left:50%;bottom:-14%;width:max(130vw,170svh);translate:calc(-50% + (var(--p,0) - .5) * -8vw) calc(var(--p,0) * -4svh);opacity:.92}
+.ow-morning img:nth-child(2),.ow-drift img:first-child{left:-14vw;top:6%;width:min(34vw,440px);opacity:.5;scale:-1 1;translate:calc(var(--p,0) * 10vw) 0}
+.ow-morning img:nth-child(3),.ow-drift img:last-child{right:-16vw;top:26%;width:min(30vw,400px);opacity:.42;translate:calc(var(--p,0) * -12vw) 0}
+.ow-words{max-width:1180px;font-family:Bricolage,Figtree,sans-serif;font-size:clamp(32px,4.6vw,72px);font-weight:600;line-height:1.08;letter-spacing:-.04em;color:var(--ink)}
+.ow-words span{opacity:clamp(.13,calc((var(--p,0) * 1.2 - var(--i)) * 10 + .13),1)}
+
+/* 2. Midday: a contrail draws through the three stops and a plane flies along it. */
+.ow-route{height:230svh;background:#7fb2ec}
+.ow-route .ow-pin{display:flex;align-items:center;padding-top:64px}
+.ow-route .ow-wrap{width:min(calc(100% - 2 * var(--g)),1200px)}
+.ow-route .ow-head{text-align:center;margin-bottom:12px}
+.ow-route .ow-head h2{color:#fff;text-shadow:0 2px 30px #1d4f9a59}
+.ow-route-map{position:relative}
+.ow-route-line{display:block;width:100%;height:auto;overflow:visible}
+.ow-route-line path{fill:none;stroke:#ffffffa6;stroke-width:2;stroke-dasharray:.004 .01;stroke-linecap:round}
+.ow-route-line .ow-route-glow,.ow-route-line .ow-route-ink{stroke:#fff;stroke-dasharray:1 1;stroke-dashoffset:calc(1 - var(--p,0) * 1.05)}
+.ow-route-line .ow-route-glow{stroke-width:12;opacity:.22}
+.ow-route-line .ow-route-ink{stroke-width:3.5}
+.ow-route-line .ow-plane path{fill:#fff;stroke:#c9d9ee;stroke-width:.6;stroke-dasharray:none}
+.ow-route-rail{display:none}
+.ow-route ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:calc(-100% / 12 - 23px) 0 0;padding:0}
+.ow-route li{--on:clamp(0,calc((var(--p,0) - var(--t)) * 10),1);display:flex;flex-direction:column;align-items:center}
+.ow-pin-dot{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--ink);font-size:14px;font-weight:800;box-shadow:0 0 0 7px #ffffff4d,0 0 30px #fff;scale:calc(.72 + var(--on) * .28)}
+.ow-stop{width:100%;max-width:340px;margin-top:24px;padding:22px 24px 20px;border-radius:26px;opacity:calc(.5 + var(--on) * .5);translate:0 calc((1 - var(--on)) * 20px)}
+.ow-stop small{display:block;margin-bottom:8px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#4d6a9c}
+.ow-stop h3{font-size:clamp(22px,2vw,27px);margin-bottom:8px}
+.ow-stop p{margin-bottom:14px!important;font-size:15px;line-height:1.5;color:#4f4757}
+.ow-stop a{display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-size:14px;font-weight:700;text-decoration:none;border-bottom:1px solid #3f1d3c59;padding-bottom:2px}
+
+/* 3. Afternoon. Chapter 01: vertical scroll moves the guide shelf sideways. The script sets the height. */
+.ow-guides{background:radial-gradient(40% 30% at 88% 8%,#ffc39a99,#ffc39a00),radial-gradient(36% 26% at 6% 50%,#c4bdf099,#c4bdf000),radial-gradient(42% 30% at 92% 88%,#a8c6f080,#a8c6f000),linear-gradient(180deg,#f8e8dc 0%,#f4e3e4 45%,#ece2f1 100%)}
+.ow-shelf{min-height:100svh}
+.ow-shelf .ow-pin{display:flex;flex-direction:column;justify-content:center;gap:36px;padding-top:64px}
+.ow-shelf-viewport{position:relative;z-index:1;overflow:hidden;width:100%}
+.ow-track{contain:layout paint;display:flex;gap:22px;width:max-content;padding:14px max(var(--g),calc((100vw - 1280px) / 2)) 28px;transform:translateX(calc(var(--track,0px) * -1 * var(--p,0)));will-change:transform}
+.ow-card{position:relative;isolation:isolate;flex:none;display:block;width:clamp(240px,21vw,300px);aspect-ratio:3/4;overflow:hidden;border-radius:30px;color:#fff;text-decoration:none;box-shadow:0 30px 60px -30px #3f1d3ca6;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.ow-card:hover{transform:translateY(-8px)}
+.ow-card>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.ow-card:hover>img{transform:scale(1.07)}
+.ow-card:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#1d0f1c8c 0%,#1d0f1c00 50%)}
+.ow-card-tag{position:absolute;top:14px;left:14px;padding:6px 12px;border:1px solid #ffffff73;border-radius:999px;background:#1d0f1c4d;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.ow-card-glass{position:absolute;left:10px;right:10px;bottom:10px;display:grid;gap:3px;padding:16px 16px 14px;border:1px solid #ffffff59;border-radius:22px;background:linear-gradient(160deg,#2a16284d,#1d0f1ca6);box-shadow:inset 0 1px 0 #ffffff8c;text-shadow:0 1px 12px #0000004d}
+.ow-card-glass small{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.ow-card-glass strong{font-family:Bricolage,Figtree,sans-serif;font-size:28px;font-weight:650;line-height:1.05;letter-spacing:-.04em}
+.ow-card-glass>span{font-size:13px;line-height:1.4}
+.ow-card-glass b{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:15px}
+.ow-card-glass i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fffaf2;color:var(--ink);transition:transform .3s}
+.ow-card:hover .ow-card-glass i{transform:rotate(45deg)}
+.ow .ow-card-all{display:flex;flex-direction:column;padding:26px;color:var(--ink)}
+.ow-card-all small{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.ow-card-all span{margin-top:8px;font-family:Bricolage,Figtree,sans-serif;font-size:36px;font-weight:650;line-height:1;letter-spacing:-.04em}
+.ow-card-all i{display:grid;place-items:center;width:64px;height:64px;margin-top:auto;border-radius:50%;background:var(--ink);color:var(--ivory)}
+
+/* What is inside a guide: the spread on a glass plate, the contents as glass tiles. */
+.ow-inside{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;padding-block:48px 150px}
+.ow-inside-art{position:relative;margin:0;padding:12px;border-radius:34px}
+.ow-inside-art img{display:block;width:100%;height:auto;border-radius:24px}
+.ow-inside-art figcaption{position:absolute;left:28px;bottom:28px;padding:8px 16px;border-radius:999px;font-size:13px;font-weight:700;color:var(--ink)}
+.ow-inside h2{font-size:clamp(32px,3.2vw,48px);margin-bottom:28px}
+.ow-inside ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 32px;padding:0}
+.ow-inside li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;font-size:14.5px;font-weight:600;line-height:1.35;color:var(--ink)}
+.ow-inside li svg{flex:none;box-sizing:content-box;padding:8px;border-radius:12px;background:var(--ink);color:var(--ivory)}
+.ow-inside-copy[data-reveal]{transition-delay:.12s}
+
+/* 4. Golden hour. Chapter 02: scattered questions settle into a plan. */
+.ow-coach{--k:clamp(0,calc((var(--p,0) - .1) * 1.7),1);height:230svh;background:#f0b06c}
+.ow-coach .ow-pin{padding-top:64px}
+.ow-coach-inner{height:100%;display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:center}
+.ow-coach-copy{padding:36px 36px 34px;border-radius:34px;background:linear-gradient(135deg,#fffaf2cc,#fff4e470)}
+.ow-coach h2{font-size:clamp(40px,4.4vw,66px);margin-bottom:18px}
+.ow-coach-copy>p:not(.ow-chip){max-width:460px;font-size:16.5px;color:#4a3a46}
+.ow-coach .ow-price{margin:20px 0 26px;font-size:15px;color:#5e4c58}
+.ow-price strong{font-family:Bricolage,Figtree,sans-serif;font-size:30px;font-weight:650;letter-spacing:-.03em;color:var(--ink)}
+.ow-desk{padding:28px 30px 22px;border-radius:34px}
+.ow-desk-title{display:grid;margin-bottom:12px!important;font-family:Bricolage,Figtree,sans-serif;font-size:22px;font-weight:650;letter-spacing:-.03em;color:var(--ink)}
+.ow-desk-title span{grid-area:1/1}
+.ow-desk-title span:first-child{opacity:calc(1 - var(--k) * 1.6)}
+.ow-desk-title span:last-child{opacity:clamp(0,calc((var(--k) - .5) * 2.5),1)}
+.ow-desk ul{list-style:none;margin:0;padding:0}
+.ow-desk li{will-change:transform;display:grid;align-items:center;min-height:50px;transform:translate(calc(var(--x) * (1 - var(--k))),calc(var(--y) * (1 - var(--k)))) rotate(calc(var(--r) * (1 - var(--k))))}
+.ow-desk li>span{grid-area:1/1}
+.ow-scrap{justify-self:start;padding:4px 16px;background:linear-gradient(170deg,#fff6c9,#ffe9a0);box-shadow:0 8px 16px -6px #6b3f1c4d,inset 0 -2px 0 #e7cf7a66;font-family:Caveat,cursive;font-size:25px;line-height:1.2;color:#3a2a36;opacity:clamp(0,calc(1 - var(--k) * 1.5),1)}
+.ow-clean{display:flex;align-items:center;gap:12px;padding:11px 14px;margin-block:3px;border:1px solid #ffffffb3;border-radius:14px;background:#ffffff8c;font-size:15px;color:var(--text);opacity:clamp(0,calc((var(--k) - .55) * 3),1)}
+.ow-clean svg{flex:none;color:#2f8a5b}
+.ow-desk-foot{margin-top:14px!important;font-size:12px;letter-spacing:.06em;color:#6d5a66}
+
+/* 5. Sunset. Chapter 03: a window onto Bali opens to full screen. */
+.ow-journey{--k:clamp(0,calc(var(--p,0) * 1.9),1);height:220svh;background:radial-gradient(120% 80% at 50% 100%,#ff9d6c 0%,#d9677a 34%,#5b3a6e 72%,#2c1f45 100%)}
+.ow-journey-window{position:absolute;inset:0;overflow:hidden;clip-path:inset(calc((1 - var(--k)) * 18%) calc((1 - var(--k)) * 26%) round calc((1 - var(--k)) * 34px + 1px))}
+.ow-journey-window img{will-change:transform;object-fit:cover;transform:scale(calc(1.18 - var(--k) * .18))}
+.ow-journey-window:after{content:"";position:absolute;inset:0;background:linear-gradient(75deg,#1d1119b3 0%,#1d111933 45%,#1d111900 70%);opacity:var(--k)}
+.ow-journey-copy{position:absolute;inset:0;display:flex;align-items:center;padding-top:64px;opacity:clamp(0,calc((var(--p,0) - .45) * 4),1);transform:translateY(calc((1 - clamp(0,(var(--p,0) - .45) * 4,1)) * 40px))}
+.ow-journey:not(.is-end) .ow-journey-copy{visibility:hidden}
+.ow-journey-panel{max-width:560px;padding:38px 40px 36px;border-radius:34px;color:#f3e7ee}
+.ow-journey h2{margin-bottom:16px;color:var(--ivory);font-size:clamp(40px,4.6vw,72px)}
+.ow-journey-panel>p:not(.ow-chip){font-size:17px}
+.ow-journey ol{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 30px;padding:0;font-size:14px;font-weight:650;color:var(--ivory)}
+.ow-journey ol li{display:flex;align-items:center;gap:10px;padding:5px 14px 5px 5px;border:1px solid #ffffff33;border-radius:999px;background:#ffffff14}
+.ow-journey ol span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ivory);color:var(--ink);font-size:12px}
+.ow-note-light{font-size:14px;color:#e5d5df}
+
+/* 6. Dusk: client stories and reviews on dark glass. Restyles the shared components only here. */
+.ow-dusk{padding-bottom:140px;background:linear-gradient(180deg,#2b2150 0%,#1f1a3c 55%,#17132d 100%);color:#e6dcef}
+.ow-proof{--bali-plum:var(--ivory);--bali-plum-soft:#f6c7a4;--bali-muted:#d6cbe2;--bali-faint:#ac9fbe;--bali-border:#ffffff2e;--bali-section:0px;--bali-head-gap:36px;position:relative;z-index:1;min-width:0;padding-top:clamp(120px,22svh,220px)}
+.ow-proof+.ow-proof{padding-top:120px}
+.ow-proof .bali-container{width:min(calc(100% - 2 * var(--g)),1280px);margin-inline:auto}
+.ow-proof .bali-kicker{display:inline-block;margin-bottom:16px;padding:6px 14px;border:1px solid var(--dark-edge);border-radius:999px;background:var(--dark);font-size:11.5px;font-weight:700;line-height:1.5;letter-spacing:.14em;text-transform:uppercase;color:#f6dcc6}
+.ow-proof :is(.client-videos-heading,.bali-section-heading){text-align:center;margin-bottom:36px}
+.ow .ow-proof :is(.client-videos-heading,.bali-section-heading) h2{margin:0 0 12px;font-size:clamp(36px,4.2vw,64px);font-weight:650;line-height:1.05;color:var(--ivory)}
+.ow-proof :is(.client-videos-heading,.bali-section-heading) p{margin:0;font-size:17px;line-height:1.6;color:#cbbfda}
+.ow-proof .client-videos-heading{padding-inline:104px}
+.ow-proof .client-video-controls button{border-color:#ffffff4d;color:var(--ivory);background:#ffffff14}
+.ow-proof .client-video-controls button:hover{background:#ffffff2e}
+.ow-proof .client-video-card{padding:6px;border:1px solid #ffffff38;border-radius:24px;background:linear-gradient(135deg,#ffffff2b,#ffffff0d);box-shadow:inset 0 1px 0 #ffffff47,0 24px 50px -28px #000}
+.ow-proof .client-video-poster{border-radius:18px}
+.ow .ow-proof .written-review-card{min-height:340px;border:1px solid #ffffff2e;border-radius:24px;background:linear-gradient(135deg,#ffffff24,#ffffff08);box-shadow:inset 0 1px 0 #ffffff3d,0 24px 50px -30px #000}
+.ow .ow-proof .written-review-author h3{margin:0 0 4px;font-family:Figtree,Arial,sans-serif;font-size:14px;font-weight:750;line-height:1.3;letter-spacing:-.015em;color:var(--ivory)}
+.ow-proof .written-review-card blockquote{font-size:15px;line-height:1.6;color:#e2d8ec}
+.ow-proof .written-review-footer{border-color:#ffffff1f;color:#c7b6d6}
+.ow-proof .written-review-photo-note{margin-top:16px}
+
+/* 7. Night: our story and questions under the stars. */
+.ow-night{padding-top:clamp(120px,22svh,220px);background:linear-gradient(180deg,#0b1026 0%,#0d1230 55%,#131535 100%);color:#d6d9ee}
+.ow-night h2{color:var(--ivory)!important}
+.ow-about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding-bottom:120px}
+.ow-about figure{margin:0;padding:12px;border-radius:34px}
+.ow-about img{display:block;width:100%;height:auto;border-radius:24px}
+.ow-about-copy{padding:44px 44px 42px;border-radius:34px}
+.ow-about h2{font-size:clamp(36px,4vw,60px);margin-bottom:20px}
+.ow-about-copy>p:not(.ow-chip){max-width:520px;font-size:17px;color:#d3d4ea}
+.ow-faq{max-width:880px;padding-bottom:150px}
+.ow-faq .ow-head{text-align:center}
+.ow-faq-list{display:grid;gap:10px}
+.ow .ow-faq details{padding:0 24px;border-radius:22px;-webkit-backdrop-filter:none;backdrop-filter:none;transition:background .3s}
+.ow-faq details[open]{background:linear-gradient(135deg,#ffffff33,#ffffff12)}
+.ow-faq summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:21px 0;cursor:pointer;list-style:none;font-family:Bricolage,Figtree,sans-serif;font-size:19px;font-weight:600;letter-spacing:-.02em;color:var(--ivory)}
+.ow-faq summary::-webkit-details-marker{display:none}
+.ow-faq summary svg{flex:none;box-sizing:content-box;padding:7px;border:1px solid #ffffff40;border-radius:50%;transition:transform .3s}
+.ow-faq details[open] summary svg{transform:rotate(45deg)}
+.ow-faq details p{padding:0 48px 22px 0;font-size:16px;color:#c9cbe4}
+
+/* 8. The next sunrise. The same sky as the hero, so the page ends where it began. */
+.ow-finale{display:grid;place-items:center;min-height:100svh;padding:120px var(--g) 200px;text-align:center;background:#d7b4bd}
+.ow-finale .ow-plate img{object-position:36% 70%}
+.ow-finale-bank{position:absolute;left:50%;bottom:-10%;z-index:0;width:max(130vw,170svh);translate:-50% 0;pointer-events:none}
+.ow-finale-bank img{display:block;width:100%;height:auto}
+.ow-finale:before{content:"";position:absolute;inset:auto 0 0;z-index:1;height:24%;background:linear-gradient(#f4ece800,#f4ece8 85%);pointer-events:none}
+.ow-finale-panel{position:relative;z-index:2;max-width:780px;padding:46px 56px 50px;border-radius:40px}
+.ow-finale h2{margin-bottom:14px;font-size:clamp(46px,6.4vw,100px);letter-spacing:-.055em}
+.ow-finale-panel>p:not(.ow-chip){margin-bottom:30px;font-size:19px;color:#4a3a46}
+.ow-finale .ow-actions{justify-content:center}
+
+/* Footer on the homepage: frosted glass on the last of the clouds. */
+body:has(.ow) .site-footer{position:relative;z-index:2;padding-top:12px;background:#f4ece8}
+body:has(.ow) .footer-main{padding:30px 34px;border:1px solid #ffffffd9;border-radius:30px;background:linear-gradient(135deg,#ffffffb3,#ffffff59);box-shadow:inset 0 1px 0 #fff,0 24px 50px -32px #3f1d3c59}
+body:has(.ow) .footer-bottom{border:0}
+
+@media (max-height:760px) and (min-width:761px){
+  .ow-card{width:clamp(210px,18vw,250px)}
+  .ow-shelf .ow-pin{gap:24px}
+  .ow-stop p{display:none}
+  .ow-desk li{min-height:44px}
+}
+@media (max-width:1000px){
+  .ow{--g:32px}
+  .ow-inside,.ow-about{grid-template-columns:1fr;gap:28px}
+  .ow-coach-inner{gap:28px}
+  .ow-proof .client-videos-heading{padding-inline:0}
+}
+@media (max-width:760px){
+  .ow{--g:16px;--r:28px}
+  .ow-btn{min-height:48px;padding:12px 20px;font-size:14px}
+  .ow .ow-chip{margin-bottom:14px;font-size:10.5px}
+  .ow-head h2{font-size:clamp(32px,9vw,44px)}
+  .ow-head-split{flex-direction:column;align-items:flex-start;gap:16px}
+  .ow-statement{height:160svh}
+  .ow-words{font-size:clamp(28px,8.4vw,40px)}
+  .ow-morning img:first-child{width:260vw}
+  .ow-morning img:nth-child(2),.ow-morning img:nth-child(3),.ow-drift img{width:60vw}
+  .ow-route{height:200svh}
+  .ow-route .ow-head{text-align:left;margin-bottom:22px}
+  .ow-route-line{display:none}
+  .ow-route-map{padding-left:56px}
+  .ow-route-rail{display:block;position:absolute;left:21px;top:6px;bottom:26px;width:3px;border-radius:3px;background:#ffffff59}
+  .ow-route-rail span{display:block;height:100%;border-radius:inherit;background:#fff;box-shadow:0 0 14px #fff;transform-origin:top;transform:scaleY(var(--p,0))}
+  .ow-route ol{grid-template-columns:1fr;gap:12px;margin:0}
+  .ow-route li{position:relative;display:block}
+  .ow-pin-dot{position:absolute;left:-56px;top:12px;width:44px;height:44px}
+  .ow-stop{max-width:none;margin:0;padding:16px 18px 14px;border-radius:22px}
+  .ow-stop small{margin-bottom:4px}
+  .ow-stop h3{font-size:21px;margin-bottom:4px}
+  .ow-stop p{margin-bottom:8px!important;font-size:14px}
+  .ow-shelf .ow-pin{gap:24px}
+  .ow-card{width:70vw;max-width:290px}
+  .ow-inside{padding-block:24px 110px}
+  .ow-inside ul{grid-template-columns:1fr}
+  .ow-coach{height:200svh}
+  .ow-coach .ow-pin{padding-top:76px}
+  .ow-coach-inner{grid-template-columns:1fr;align-content:center;gap:14px}
+  .ow-coach-copy{padding:20px 20px 18px;border-radius:26px}
+  .ow-coach h2{font-size:clamp(30px,8.6vw,40px);margin-bottom:8px}
+  .ow-coach-copy>p:not(.ow-chip):not(.ow-price){display:none}
+  .ow-coach .ow-price{margin:6px 0 14px}
+  .ow-price strong{font-size:24px}
+  .ow-desk{padding:16px 16px 12px;border-radius:26px}
+  .ow-desk-title{font-size:18px}
+  .ow-desk li{min-height:38px}
+  .ow-scrap{font-size:20px}
+  .ow-clean{padding:7px 10px;font-size:13px}
+  .ow-journey-copy{align-items:flex-end;padding-bottom:16px}
+  .ow-journey-panel{padding:24px 22px;border-radius:28px}
+  .ow-journey h2{font-size:clamp(34px,10vw,46px)}
+  .ow-journey-panel>p:not(.ow-chip){font-size:15px}
+  .ow-journey ol{margin:18px 0 20px}
+  .ow-dusk{padding-bottom:100px}
+  .ow-proof{--bali-head-gap:28px}
+  .ow-proof :is(.client-videos-heading,.bali-section-heading){text-align:left;margin-bottom:28px}
+  .ow-proof :is(.client-videos-heading,.bali-section-heading) p{font-size:15px}
+  .ow .ow-proof .written-review-card{min-height:320px}
+  .ow-about{padding-bottom:80px}
+  .ow-about-copy{padding:26px 22px}
+  .ow-faq summary{font-size:17px}
+  .ow-faq details{padding:0 18px}
+  .ow-faq details p{padding-right:8px}
+  .ow-finale{padding:110px 16px 170px}
+  .ow-finale-bank{width:280vw}
+  .ow-finale-panel{padding:30px 22px 32px;border-radius:30px}
+  .ow-finale-panel>p:not(.ow-chip){font-size:16px;margin-bottom:22px}
+  body:has(.ow) .footer-main{padding:24px 20px}
+}
+
+/* Reduced motion: no pinning, stacking or scrubbing. Every scene shows its resting state. */
+@media (prefers-reduced-motion:reduce){
+  .ow .ow-sheet{position:relative;top:auto!important;scale:none}
+  .ow-sheet[data-buried]{visibility:hidden}
+.ow-sheet:after{display:none}
+  .ow [data-scene]{height:auto!important}
+  .ow-statement{margin-top:0}
+  .ow .ow-pin{position:relative;top:auto;height:auto;overflow:visible;padding-block:120px 96px}
+  .ow-journey .ow-pin{min-height:90svh}
+  .ow-shelf-viewport{overflow-x:auto}
+  .ow-track{transform:none}
+  .ow.is-ready [data-reveal]:not(.is-in),.ow [data-reveal]{opacity:1;transform:none;transition:none}
+}
