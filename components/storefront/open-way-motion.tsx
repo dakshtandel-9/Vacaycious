@@ -38,6 +38,8 @@ export function OpenWayMotion({ root: selector = ".ow" }: { root?: string }) {
       const path = el.ownerSVGElement?.querySelector<SVGPathElement>(el.dataset.along || "") ?? null;
       return { el, path, scene: scenes.find((s) => s.el.contains(el)), length: path?.getTotalLength() ?? 0, p: "" };
     });
+    // Pinned content that is taller than a short screen (small phones, landscape) is scaled down to fit, never clipped.
+    const fits = Array.from(root.querySelectorAll<HTMLElement>("[data-fit]"));
     // A probe gives the stable (small) viewport height the CSS uses (100svh), so the mobile URL bar does not shift anything.
     const probe = document.createElement("div");
     probe.style.cssText = "position:absolute;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none";
@@ -119,6 +121,13 @@ export function OpenWayMotion({ root: selector = ".ow" }: { root?: string }) {
         s.el.style.setProperty("--track", `${overflow}px`);
         s.el.style.height = `${vh - head + overflow}px`;
       }
+      for (const el of fits) {
+        const box = el.parentElement;
+        if (!box || !el.offsetHeight) continue;
+        const cs = getComputedStyle(box);
+        const room = box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+        el.style.setProperty("--fit", reduce.matches ? "1" : Math.min(1, room / el.offsetHeight).toFixed(3));
+      }
       for (const c of cards) c.el.style.setProperty("--h", `${c.el.offsetHeight}px`);
       for (const c of cards) { c.top = flowTop(c.el); c.cover = -1; }
       for (const s of scenes) { s.top = flowTop(s.el); s.range = s.el.offsetHeight - (vh - head); s.p = ""; }
@@ -161,6 +170,7 @@ export function OpenWayMotion({ root: selector = ".ow" }: { root?: string }) {
       if (changed) requestMeasure();
     });
     cards.forEach((card) => resized.observe(card.el));
+    fits.forEach((el) => resized.observe(el));
 
     measure();
     root.classList.add("is-ready");

@@ -145,7 +145,7 @@ export default async function Home() {
     <section className="ow-sheet ow-route" id="how-it-works" data-card data-scene aria-labelledby="ow-route-title">
       <div className="ow-pin">
         <Plate name="midday" />
-        <div className="ow-wrap">
+        <div className="ow-wrap" data-fit>
           <div className="ow-head"><Chip time="12:00">How it works</Chip><h2 id="ow-route-title">One route. Three stops.</h2></div>
           <div className="ow-route-map">
             {/* The pins sit at x = 200, 600, 1000 on y = 100; every arc stays above them, clear of the cards. */}
@@ -197,7 +197,7 @@ export default async function Home() {
     <section className="ow-sheet ow-coach" id="consultations" data-card data-scene aria-labelledby="ow-coach-title">
       <div className="ow-pin">
         <Plate name="golden" />
-        <div className="ow-wrap ow-coach-inner">
+        <div className="ow-wrap ow-coach-inner" data-fit>
           <div className="ow-coach-copy ow-glass"><Chip time="17:45">Chapter 02</Chip><h2 id="ow-coach-title">Make it personal.</h2><p>{COACHING.description}</p><p className="ow-price"><strong>{coachingPrice}</strong> · private video call with a Vacaycious planner</p><Link href={coachingHref} className="ow-btn ow-btn-primary">Book a 1:1 call <ArrowRight size={17} aria-hidden="true" /></Link></div>
           <div className="ow-desk ow-glass" aria-label="Example: questions before a call become a plan after it">
             <p className="ow-desk-title"><span>Your questions</span><span>Your plan, after one call</span></p>
@@ -212,7 +212,7 @@ export default async function Home() {
     <section className="ow-sheet ow-journey" id="packages" data-card data-scene data-end="0.45" aria-labelledby="ow-journey-title">
       <div className="ow-pin">
         <div className="ow-journey-window" aria-hidden="true"><Image src="/assets/home/open-way/bali-temple-gate.jpg" alt="" fill sizes="100vw" /></div>
-        <div className="ow-wrap ow-journey-copy"><div className="ow-journey-panel ow-glass ow-glass-dark">
+        <div className="ow-wrap ow-journey-copy"><div className="ow-journey-panel ow-glass ow-glass-dark" data-fit>
           <Chip time="18:20" dark>Chapter 03</Chip>
           <h2 id="ow-journey-title">Let us plan the journey.</h2>
           <p>Itineraries and complete destination packages, built around everything we learnt on your call. All that is left is to go.</p>

@@ -58,6 +58,9 @@
 /* Pinned stage shared by every scroll scene. The floating header overlays it. */
 [data-scene]:not(.ow-sheet){position:relative}
 .ow-pin{position:sticky;top:var(--ow-head);height:calc(100svh - var(--ow-head));overflow:hidden}
+/* [data-fit] content scales down (never up) when a short screen cannot hold it; the script sets --fit. */
+.ow [data-fit]{scale:var(--fit,1)}
+.ow-journey-panel{transform-origin:0 50%}
 
 /* Reveal on entry. Hidden only once the script is running, so content never depends on it. */
 .ow.is-ready [data-reveal]{transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
@@ -297,6 +300,59 @@ body:has(.ow) .footer-bottom{border:0}
   .ow-finale-panel{padding:30px 22px 32px;border-radius:30px}
   .ow-finale-panel>p:not(.ow-chip){font-size:16px;margin-bottom:22px}
   body:has(.ow) .footer-main{padding:24px 20px}
+  /* Pinned scenes start below the floating header (about 70px tall on phones), never under it. */
+  .ow-route .ow-pin,.ow-coach .ow-pin{display:flex;align-items:center;padding:84px 0 16px}
+  .ow-shelf .ow-pin{justify-content:center;gap:20px;padding:84px 0 8px}
+  .ow-coach-inner{height:auto}
+  .ow-journey-copy{padding:84px 0 16px}
+  .ow-journey-panel{transform-origin:0 100%}
+  /* Guide cards shrink with the screen height so the whole shelf fits. */
+  .ow-card{width:clamp(190px,calc((100svh - 330px) * .75),min(70vw,290px));max-width:none}
+  /* Sticky notes stay inside the desk on narrow screens. */
+  .ow-desk li{transform:translate(calc(var(--x) * .5 * (1 - var(--k))),calc(var(--y) * .8 * (1 - var(--k)))) rotate(calc(var(--r) * (1 - var(--k))))}
+  .ow-scrap{font-size:18px;padding:3px 12px}
+  /* Dusk and night open with room for the header, not half a screen of empty sky. */
+  .ow-proof{padding-top:96px}
+  .ow-proof+.ow-proof{padding-top:72px}
+  .ow-night{padding-top:96px}
+  .ow-about{gap:20px}
+  .ow-faq{padding-bottom:110px}
+  .ow-faq .ow-head{margin-bottom:24px}
+}
+/* Phones held sideways: very little height, so everything pinned shrinks to fit. */
+@media (min-width:761px) and (max-height:500px){
+  .ow-coach .ow-pin{display:flex;align-items:center;padding:64px 0 10px}
+  .ow-coach-inner{height:auto}
+  .ow-coach-copy>p:not(.ow-chip):not(.ow-price){display:none}
+  .ow-shelf .ow-pin{gap:12px;padding:60px 0 6px}
+  .ow-shelf .ow-head p:not(.ow-chip){display:none}
+  .ow-card{width:clamp(130px,calc((100svh - 220px) * .75),300px)}
+  .ow-card-glass>span{display:none}
+  .ow-card-glass strong{font-size:20px}
+}
+/* Short phones (iPhone SE, small Androids). */
+@media (max-width:760px) and (max-height:700px){
+  .ow-shelf .ow-head p:not(.ow-chip){display:none}
+  .ow-stop p{display:none}
+  .ow-route .ow-head{margin-bottom:14px}
+  .ow-desk-foot{display:none}
+  .ow-coach-inner{gap:10px}
+  .ow-coach h2{font-size:28px}
+  .ow-coach .ow-price{margin:2px 0 10px}
+  .ow-desk{padding:12px 12px 8px}
+  .ow-desk-title{font-size:16px;margin-bottom:6px!important}
+  .ow-desk li{min-height:30px}
+  .ow-clean{gap:8px;padding:5px 9px;margin-block:2px;font-size:12px;line-height:1.35}
+  .ow-journey-panel>p:not(.ow-chip){font-size:14px}
+  .ow-journey ol{margin:12px 0 14px}
+}
+/* Very narrow phones (320px). */
+@media (max-width:360px){
+  .ow-words{font-size:26px}
+  .ow-head h2{font-size:30px}
+  .ow-faq summary{font-size:16px;padding:18px 0}
+  .ow-finale-panel{padding:26px 18px 28px}
+  .ow-finale .ow-actions{flex-direction:column}
 }
 
 /* Reduced motion: no pinning, stacking or scrubbing. Every scene shows its resting state. */
